@@ -1,0 +1,61 @@
+{
+    "summary": {
+        "total_sales": 6,
+        "total_revenue": 205500.0,
+        "average_price": 34250.0,
+        "sales_by_make": {
+            "count": {
+                "BMW": 1,
+                "Ford": 1,
+                "Honda": 1,
+                "Hyundai": 1,
+                "Tesla": 1,
+                "Toyota": 1
+            },
+            "sum": {
+                "BMW": 54000.0,
+                "Ford": 34000.0,
+                "Honda": 21500.0,
+                "Hyundai": 27500.0,
+                "Tesla": 44000.0,
+                "Toyota": 24500.0
+            },
+            "mean": {
+                "BMW": 54000.0,
+                "Ford": 34000.0,
+                "Honda": 21500.0,
+                "Hyundai": 27500.0,
+                "Tesla": 44000.0,
+                "Toyota": 24500.0
+            }
+        },
+        "sales_by_fuel_type": {
+            "count": {
+                "diesel": 1,
+                "electric": 1,
+                "hybrid": 1,
+                "petrol": 3
+            },
+            "sum": {
+                "diesel": 54000.0,
+                "electric": 44000.0,
+                "hybrid": 27500.0,
+                "petrol": 80000.0
+            }
+        },
+        "sales_by_transmission": {
+            "count": {
+                "automatic": 5,
+                "manual": 1
+            },
+            "sum": {
+                "automatic": 171500.0,
+                "manual": 34000.0
+            }
+        }
+    },
+    "trends": {
+        "monthly_sales": []
+    }
+    
+}
