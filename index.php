@@ -89,18 +89,20 @@ if ($stmt) {
 
     <!-- Hero Section -->
     <section class="hero-section">
-        <div class="container">
-            <div class="row align-items-center min-vh-75">
-                <div class="col-lg-6">
-                    <div class="hero-content">
-                        <h1 class="hero-title">Find Your Dream Car</h1>
-                        <p class="hero-subtitle">Browse our extensive collection of quality vehicles at the best prices.</p>
-                        <a href="cars.php" class="btn btn-primary btn-lg">Browse Cars</a>
+        <div class="hero-background">
+            <div class="container">
+                <div class="row align-items-center min-vh-75">
+                    <div class="col-lg-6">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Find Your Dream Car</h1>
+                            <p class="hero-subtitle">Browse our extensive collection of quality vehicles at the best prices.</p>
+                            <a href="cars.php" class="btn btn-primary btn-lg">Browse Cars</a>
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="hero-image">
-                        <img src="pic\image.png" alt="Dream Car" class="img-fluid hero-car">
+                    <div class="col-lg-6">
+                        <div class="hero-car-container">
+                            <div class="hero-car-image"></div>
+                        </div>
                     </div>
                 </div>
             </div>
