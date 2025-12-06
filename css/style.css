@@ -1,7 +1,7 @@
 /* Global Styles */
 :root {
     --primary-color: #1e3a8a;
-    --secondary-color: #f59e0b;
+    --secondary-color: #d6a81f;
     --dark-blue: #1e40af;
     --light-blue: #3b82f6;
     --text-dark: #1f2937;
@@ -54,7 +54,7 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--secondary-color) 0%, #f97316 100%);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #d6a81f 100%);
     border: none;
     border-radius: 8px;
     padding: 0.75rem 1.5rem;
