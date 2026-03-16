@@ -136,7 +136,7 @@ if ($stmt) {
                                 <?php if (!empty($top_cars)): ?>
                                     <?php foreach ($top_cars as $car): ?>
                                         <div class="top-car-item">
-                                            <img src="<?php echo !empty($car['image_url']) ? htmlspecialchars($car['image_url']) : 'https://via.placeholder.com/80x80/1e3a8a/ffffff?text=' . urlencode(substr($car['make'], 0, 1)); ?>" alt="<?php echo htmlspecialchars($car['make'] . ' ' . $car['model']); ?>" class="top-car-image">
+                                            <img src="<?php echo !empty($car['image_url']) ? htmlspecialchars($car['image_url']) : 'https://picsum.photos/seed/topcar' . (int) $car['id'] . '/80/80'; ?>" alt="<?php echo htmlspecialchars($car['make'] . ' ' . $car['model']); ?>" class="top-car-image">
                                             <div class="top-car-info">
                                                 <h4><?php echo htmlspecialchars($car['make'] . ' ' . $car['model']); ?></h4>
                                                 <p class="year"><?php echo htmlspecialchars($car['year']); ?></p>
@@ -157,7 +157,7 @@ if ($stmt) {
                                 <?php if (!empty($top_cars_week)): ?>
                                     <?php foreach ($top_cars_week as $car): ?>
                                         <div class="top-car-item">
-                                            <img src="<?php echo !empty($car['image_url']) ? htmlspecialchars($car['image_url']) : 'https://via.placeholder.com/80x80/1e3a8a/ffffff?text=' . urlencode(substr($car['make'], 0, 1)); ?>" alt="<?php echo htmlspecialchars($car['make'] . ' ' . $car['model']); ?>" class="top-car-image">
+                                            <img src="<?php echo !empty($car['image_url']) ? htmlspecialchars($car['image_url']) : 'https://picsum.photos/seed/weekcar' . (int) $car['id'] . '/80/80'; ?>" alt="<?php echo htmlspecialchars($car['make'] . ' ' . $car['model']); ?>" class="top-car-image">
                                             <div class="top-car-info">
                                                 <h4><?php echo htmlspecialchars($car['make'] . ' ' . $car['model']); ?></h4>
                                                 <p class="year"><?php echo htmlspecialchars($car['year']); ?></p>

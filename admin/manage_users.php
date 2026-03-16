@@ -33,32 +33,56 @@ $users = $pdo->query("SELECT * FROM users ORDER BY id DESC");
     </button>
 <?php include 'admin_nav.php'; ?>
 <div class='container mt-5'>
-    <h1 class='mb-4 text-center'>Manage Users</h1>
-    <a href='dashboard.php' class='btn btn-secondary mb-3'>&larr; Back to Dashboard</a>
-    <table class='table table-bordered table-hover'>
-        <thead class='table-light'>
-            <tr>
-                <th>ID</th><th>Username</th><th>Email</th><th>Full Name</th><th>Role</th><th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php while ($user = $users->fetch(PDO::FETCH_ASSOC)): ?>
-            <tr>
-                <td><?= $user['id'] ?></td>
-                <td><?= htmlspecialchars($user['username']) ?></td>
-                <td><?= htmlspecialchars($user['email']) ?></td>
-                <td><?= htmlspecialchars($user['full_name']) ?></td>
-                <td><?= htmlspecialchars($user['role']) ?></td>
-                <td>
-                    <?php if ($user['role'] !== 'admin'): ?>
-                        <a href='promote_user.php?id=<?= $user['id'] ?>' class='btn btn-sm btn-warning'>Promote to Admin</a>
-                    <?php endif; ?>
-                    <a href='delete_user.php?id=<?= $user['id'] ?>' class='btn btn-sm btn-danger' onclick="return confirm('Delete this user?');">Delete</a>
-                </td>
-            </tr>
-        <?php endwhile; ?>
-        </tbody>
-    </table>
+    <div class="page-header">
+        <h1><i class="fas fa-users me-2"></i>Manage Users</h1>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href='dashboard.php' class='btn btn-secondary'><i class="fas fa-arrow-left me-2"></i>Back to Dashboard</a>
+    </div>
+    <div class="card">
+        <div class="table-responsive">
+            <table class='table table-hover mb-0'>
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-hashtag me-2"></i>ID</th>
+                        <th><i class="fas fa-user me-2"></i>Username</th>
+                        <th><i class="fas fa-envelope me-2"></i>Email</th>
+                        <th><i class="fas fa-id-card me-2"></i>Full Name</th>
+                        <th><i class="fas fa-user-tag me-2"></i>Role</th>
+                        <th><i class="fas fa-cog me-2"></i>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php while ($user = $users->fetch(PDO::FETCH_ASSOC)): ?>
+                    <tr class="fade-in">
+                        <td><strong><?= $user['id'] ?></strong></td>
+                        <td><?= htmlspecialchars($user['username']) ?></td>
+                        <td><?= htmlspecialchars($user['email']) ?></td>
+                        <td><?= htmlspecialchars($user['full_name']) ?></td>
+                        <td>
+                            <span class="badge <?= $user['role'] === 'admin' ? 'bg-danger' : 'bg-info' ?>">
+                                <?= htmlspecialchars(ucfirst($user['role'])) ?>
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <?php if ($user['role'] !== 'admin'): ?>
+                                    <a href='promote_user.php?id=<?= $user['id'] ?>' class='btn btn-sm btn-warning' title="Promote to Admin">
+                                        <i class="fas fa-arrow-up"></i> Promote
+                                    </a>
+                                <?php endif; ?>
+                                <a href='delete_user.php?id=<?= $user['id'] ?>' class='btn btn-sm btn-danger' 
+                                   onclick="return confirm('Are you sure you want to delete this user?');" title="Delete User">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 <script>
 // Theme toggle logic

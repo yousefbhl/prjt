@@ -113,10 +113,10 @@ if (isset($_SESSION['user_id'])) {
                         <a class="nav-link active" href="cars.php">Browse Cars</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
+                        <a class="nav-link" href="about.php">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
+                        <a class="nav-link" href="contact.php">Contact</a>
                     </li>
                 </ul>
                 <div class="navbar-nav">
@@ -284,7 +284,7 @@ if (isset($_SESSION['user_id'])) {
                                 </div>
                                 <div class="card-actions">
                                     <a href="car_details.php?id=<?php echo $car['id']; ?>" class="btn btn-primary btn-sm">View Details</a>
-                                    <a href="book_car.php?car_id=<?php echo $car['id']; ?>" class="btn btn-success btn-sm">Book Appointment</a>
+                                    <a href="book_car.php?id=<?php echo $car['id']; ?>" class="btn btn-success btn-sm">Book Appointment</a>
                                 </div>
                             </div>
                         </div>

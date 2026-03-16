@@ -80,50 +80,100 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Register - Car Sales</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="card shadow">
-                    <div class="card-body">
-                        <h2 class="mb-4 text-center">Create an Account</h2>
+    <div class="auth-container">
+        <div class="row justify-content-center w-100">
+            <div class="col-md-6 col-lg-5">
+                <div class="auth-card fade-in">
+                    <div class="auth-card-header">
+                        <h2><i class="fas fa-user-plus me-2"></i>Create an Account</h2>
+                        <p class="mb-0 mt-2" style="opacity: 0.9;">Join us today and start your car buying journey!</p>
+                    </div>
+                    <div class="auth-card-body">
                         <?php if ($register_success): ?>
-                            <div class="alert alert-success"> <?= $register_success ?> </div>
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle me-2"></i><?= $register_success ?>
+                            </div>
                         <?php endif; ?>
                         <form action="" method="post" novalidate>
                             <div class="mb-3">
-                                <label for="username" class="form-label">Username</label>
-                                <input type="text" name="username" id="username" class="form-control <?php if($username_err) echo 'is-invalid'; ?>" value="<?= htmlspecialchars($username) ?>">
-                                <div class="invalid-feedback"> <?= $username_err ?> </div>
+                                <label for="username" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Username
+                                </label>
+                                <input type="text" name="username" id="username" 
+                                       class="form-control <?php if($username_err) echo 'is-invalid'; ?>" 
+                                       value="<?= htmlspecialchars($username) ?>"
+                                       placeholder="Choose a username" required>
+                                <div class="invalid-feedback">
+                                    <i class="fas fa-exclamation-circle me-2"></i><?= $username_err ?>
+                                </div>
                             </div>
                             <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" name="email" id="email" class="form-control <?php if($email_err) echo 'is-invalid'; ?>" value="<?= htmlspecialchars($email) ?>">
-                                <div class="invalid-feedback"> <?= $email_err ?> </div>
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-2"></i>Email
+                                </label>
+                                <input type="email" name="email" id="email" 
+                                       class="form-control <?php if($email_err) echo 'is-invalid'; ?>" 
+                                       value="<?= htmlspecialchars($email) ?>"
+                                       placeholder="Enter your email address" required>
+                                <div class="invalid-feedback">
+                                    <i class="fas fa-exclamation-circle me-2"></i><?= $email_err ?>
+                                </div>
                             </div>
                             <div class="mb-3">
-                                <label for="full_name" class="form-label">Full Name</label>
-                                <input type="text" name="full_name" id="full_name" class="form-control <?php if($full_name_err) echo 'is-invalid'; ?>" value="<?= htmlspecialchars($full_name) ?>">
-                                <div class="invalid-feedback"> <?= $full_name_err ?> </div>
+                                <label for="full_name" class="form-label">
+                                    <i class="fas fa-id-card me-2"></i>Full Name
+                                </label>
+                                <input type="text" name="full_name" id="full_name" 
+                                       class="form-control <?php if($full_name_err) echo 'is-invalid'; ?>" 
+                                       value="<?= htmlspecialchars($full_name) ?>"
+                                       placeholder="Enter your full name" required>
+                                <div class="invalid-feedback">
+                                    <i class="fas fa-exclamation-circle me-2"></i><?= $full_name_err ?>
+                                </div>
                             </div>
                             <div class="mb-3">
-                                <label for="password" class="form-label">Password</label>
-                                <input type="password" name="password" id="password" class="form-control <?php if($password_err) echo 'is-invalid'; ?>">
-                                <div class="invalid-feedback"> <?= $password_err ?> </div>
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Password
+                                </label>
+                                <input type="password" name="password" id="password" 
+                                       class="form-control <?php if($password_err) echo 'is-invalid'; ?>"
+                                       placeholder="Create a password (min. 6 characters)" required>
+                                <div class="invalid-feedback">
+                                    <i class="fas fa-exclamation-circle me-2"></i><?= $password_err ?>
+                                </div>
                             </div>
-                            <div class="mb-3">
-                                <label for="confirm_password" class="form-label">Confirm Password</label>
-                                <input type="password" name="confirm_password" id="confirm_password" class="form-control <?php if($confirm_password_err) echo 'is-invalid'; ?>">
-                                <div class="invalid-feedback"> <?= $confirm_password_err ?> </div>
+                            <div class="mb-4">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Confirm Password
+                                </label>
+                                <input type="password" name="confirm_password" id="confirm_password" 
+                                       class="form-control <?php if($confirm_password_err) echo 'is-invalid'; ?>"
+                                       placeholder="Confirm your password" required>
+                                <div class="invalid-feedback">
+                                    <i class="fas fa-exclamation-circle me-2"></i><?= $confirm_password_err ?>
+                                </div>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100">Register</button>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-user-plus me-2"></i>Register
+                            </button>
                         </form>
-                        <p class="mt-3 text-center">Already have an account? <a href="login.php">Login here</a>.</p>
+                        <p class="mt-4 text-center">
+                            Already have an account? 
+                            <a href="login.php" class="text-decoration-none fw-bold">Login here</a>.
+                        </p>
+                        <div class="text-center mt-3">
+                            <a href="index.php" class="text-decoration-none">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Home
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html> 

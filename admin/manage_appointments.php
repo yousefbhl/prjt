@@ -33,31 +33,56 @@ $appointments = $pdo->query("SELECT a.*, c.make, c.model, u.username FROM appoin
     </button>
 <?php include 'admin_nav.php'; ?>
 <div class='container mt-5'>
-    <h1 class='mb-4 text-center'>Manage Appointments</h1>
-    <a href='dashboard.php' class='btn btn-secondary mb-3'>&larr; Back to Dashboard</a>
-    <table class='table table-bordered table-hover'>
-        <thead class='table-light'>
-            <tr>
-                <th>ID</th><th>Car</th><th>User</th><th>Date</th><th>Status</th><th>Notes</th><th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php while ($a = $appointments->fetch(PDO::FETCH_ASSOC)): ?>
-            <tr>
-                <td><?= $a['id'] ?></td>
-                <td><?= htmlspecialchars($a['make'] . ' ' . $a['model']) ?></td>
-                <td><?= htmlspecialchars($a['username']) ?></td>
-                <td><?= htmlspecialchars($a['appointment_date']) ?></td>
-                <td><?= htmlspecialchars($a['status']) ?></td>
-                <td><?= htmlspecialchars($a['notes']) ?></td>
-                <td>
-                    <a href='update_appointment.php?id=<?= $a['id'] ?>' class='btn btn-sm btn-primary'>Update Status</a>
-                    <a href='delete_appointment.php?id=<?= $a['id'] ?>' class='btn btn-sm btn-danger' onclick="return confirm('Delete this appointment?');">Delete</a>
-                </td>
-            </tr>
-        <?php endwhile; ?>
-        </tbody>
-    </table>
+    <div class="page-header">
+        <h1><i class="fas fa-calendar-check me-2"></i>Manage Appointments</h1>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href='dashboard.php' class='btn btn-secondary'><i class="fas fa-arrow-left me-2"></i>Back to Dashboard</a>
+    </div>
+    <div class="card">
+        <div class="table-responsive">
+            <table class='table table-hover mb-0'>
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-hashtag me-2"></i>ID</th>
+                        <th><i class="fas fa-car me-2"></i>Car</th>
+                        <th><i class="fas fa-user me-2"></i>User</th>
+                        <th><i class="fas fa-calendar me-2"></i>Date</th>
+                        <th><i class="fas fa-info-circle me-2"></i>Status</th>
+                        <th><i class="fas fa-sticky-note me-2"></i>Notes</th>
+                        <th><i class="fas fa-cog me-2"></i>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php while ($a = $appointments->fetch(PDO::FETCH_ASSOC)): ?>
+                    <tr class="fade-in">
+                        <td><strong><?= $a['id'] ?></strong></td>
+                        <td><?= htmlspecialchars($a['make'] . ' ' . $a['model']) ?></td>
+                        <td><?= htmlspecialchars($a['username']) ?></td>
+                        <td><?= htmlspecialchars($a['appointment_date']) ?></td>
+                        <td>
+                            <span class="status-badge status-<?= strtolower($a['status']) ?>">
+                                <?= htmlspecialchars(ucfirst($a['status'])) ?>
+                            </span>
+                        </td>
+                        <td><?= htmlspecialchars($a['notes']) ?: '<span class="text-muted">-</span>' ?></td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href='update_appointment.php?id=<?= $a['id'] ?>' class='btn btn-sm btn-primary' title="Update Status">
+                                    <i class="fas fa-edit"></i> Update
+                                </a>
+                                <a href='delete_appointment.php?id=<?= $a['id'] ?>' class='btn btn-sm btn-danger' 
+                                   onclick="return confirm('Are you sure you want to delete this appointment?');" title="Delete Appointment">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 <script>
 // Theme toggle logic

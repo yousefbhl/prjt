@@ -40,38 +40,44 @@ $appointment_count = $pdo->query("SELECT COUNT(*) FROM appointments")->fetchColu
     </button>
 <?php include 'admin_nav.php'; ?>
     <div class="container mt-5">
-        <h1 class="mb-4 text-center">Admin Dashboard</h1>
+        <div class="page-header text-center">
+            <h1><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</h1>
+        </div>
         <div class="row g-4">
             <div class="col-md-3">
-                <div class="card text-center shadow">
-                    <div class="card-body">
-                        <h5 class="card-title">Cars</h5>
-                        <p class="display-5 fw-bold"><?= $car_count ?></p>
+                <div class="admin-stat-card fade-in">
+                    <div class="admin-stat-icon">
+                        <i class="fas fa-car"></i>
                     </div>
+                    <h5 class="card-title">Total Cars</h5>
+                    <p class="display-5 fw-bold"><?= $car_count ?></p>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card text-center shadow">
-                    <div class="card-body">
-                        <h5 class="card-title">Users</h5>
-                        <p class="display-5 fw-bold"><?= $user_count ?></p>
+                <div class="admin-stat-card fade-in">
+                    <div class="admin-stat-icon">
+                        <i class="fas fa-users"></i>
                     </div>
+                    <h5 class="card-title">Total Users</h5>
+                    <p class="display-5 fw-bold"><?= $user_count ?></p>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card text-center shadow">
-                    <div class="card-body">
-                        <h5 class="card-title">Sales</h5>
-                        <p class="display-5 fw-bold"><?= $sale_count ?></p>
+                <div class="admin-stat-card fade-in">
+                    <div class="admin-stat-icon">
+                        <i class="fas fa-chart-line"></i>
                     </div>
+                    <h5 class="card-title">Total Sales</h5>
+                    <p class="display-5 fw-bold"><?= $sale_count ?></p>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card text-center shadow">
-                    <div class="card-body">
-                        <h5 class="card-title">Appointments</h5>
-                        <p class="display-5 fw-bold"><?= $appointment_count ?></p>
+                <div class="admin-stat-card fade-in">
+                    <div class="admin-stat-icon">
+                        <i class="fas fa-calendar-check"></i>
                     </div>
+                    <h5 class="card-title">Appointments</h5>
+                    <p class="display-5 fw-bold"><?= $appointment_count ?></p>
                 </div>
             </div>
         </div>
